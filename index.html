@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для моей Кисы ♡</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ color:#654957;
+ font-family:Georgia,serif;
+ background:linear-gradient(145deg,#fffaf7,#fceaf0,#f0eafa);
+ overflow-x:hidden;
+}
+[hidden]{display:none!important}
+button{
+ border:0;border-radius:30px;padding:15px 25px;
+ background:linear-gradient(110deg,#d98eaa,#b58bc9);
+ color:white;font-size:16px;cursor:pointer;
+}
+.gate{
+ position:fixed;inset:0;z-index:10;
+ display:grid;place-items:center;padding:20px;
+ background:linear-gradient(145deg,#fffaf7,#fceaf0,#f0eafa);
+}
+.gate-card{
+ width:min(450px,100%);text-align:center;
+ padding:35px 22px;border-radius:30px;
+ background:#ffffffcc;border:1px solid white;
+ box-shadow:0 18px 70px #a76b8525;
+}
+.gate h1{color:#a95778;font-size:40px;font-weight:normal}
+.gate p{font-size:18px;line-height:1.6}
+input{
+ display:block;width:min(270px,100%);margin:20px auto;
+ padding:14px;border:1px solid #d6a5b8;
+ border-radius:14px;text-align:center;font-size:18px;
+}
+#error{color:#a33f65;min-height:22px}
+main{width:min(900px,92%);margin:auto}
+.hero{
+ min-height:100vh;display:grid;place-items:center;
+ text-align:center;padding:30px 10px;
+}
+.panel,.note{
+ background:#ffffffaa;border:1px solid white;
+ border-radius:30px;padding:35px 22px;
+ box-shadow:0 15px 50px #a76b8520;
+}
+h1{font-size:clamp(42px,9vw,75px);color:#a95778;font-weight:normal}
+h2{font-size:clamp(30px,6vw,43px);color:#a95778;font-weight:normal}
+.subtitle{font-size:21px;line-height:1.6}
+.flower{font-size:38px;margin:20px}
+section{text-align:center;padding:65px 0}
+.copy{font-size:19px;line-height:1.85;max-width:650px;margin:auto}
+.heart{font-size:36px;background:none;box-shadow:none}
+.secret{
+ display:none;background:#ffffffbb;border-radius:22px;
+ padding:25px;margin:20px auto;max-width:600px;
+ font-size:19px;line-height:1.8;
+}
+.secret.open{display:block}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
+.photo{
+ min-height:150px;display:grid;place-items:center;
+ padding:15px;border:2px dashed #d6a5b8;
+ border-radius:20px;background:#ffffff88;color:#a86b85;
+}
+footer{text-align:center;padding:35px;color:#a86b85}
+.petal{
+ position:fixed;top:-35px;pointer-events:none;
+ animation:fall linear forwards;z-index:5;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(540deg);opacity:0}
+}
+@media(max-width:520px){
+ .gallery{grid-template-columns:1fr}
+ .copy{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+ <form class="gate-card" id="form">
+  <div class="flower">🌸 💗 🌹</div>
+  <h1>Привет, Киса</h1>
+  <p>Введи дату, когда началась наша история. ♡</p>
+  <input id="date" placeholder="ДД.ММ.ГГГГ"
+   inputmode="numeric" maxlength="10" required>
+  <button type="submit">Открыть мой сюрприз ♡</button>
+  <div id="error"></div>
+ </form>
+</div>
+
+<main id="site" hidden>
+ <header class="hero">
+  <div class="panel">
+   <div>МАЛЕНЬКИЙ САЙТ С БОЛЬШОЙ НЕЖНОСТЬЮ</div>
+   <div class="flower">🌸 🌷 🌹</div>
+   <h1>Для моей Кисы</h1>
+   <p class="subtitle">
+    Василиса, этот маленький уголок интернета посвящён тебе. ♡
+   </p>
+   <button onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">
+    Открыть моё послание ♡
+   </button>
+  </div>
+ </header>
+
+ <section id="letter">
+  <div class="note">
+   <div class="flower">💗</div>
+   <h2>Моя дорогая Василиса</h2>
+   <p class="copy">
+    Киса, я хотел сделать для тебя что-то особенное —
+    маленькое место, куда можно заглянуть и почувствовать,
+    как сильно ты мне дорога. Пусть здесь всегда будет
+    столько же тепла, сколько ты приносишь в мой мир.
+    Спасибо, что ты есть. Я очень тебя люблю. ♡
+   </p>
+   <div class="flower">🌸 🌹 🌸</div>
+  </div>
+ </section>
+
+ <section>
+  <h2>Маленький секрет для тебя</h2>
+  <p class="copy">Нажми на сердечко — там спрятано ещё одно послание. ♡</p>
+  <button class="heart" id="heart">💗</button>
+  <div class="secret" id="secret">
+   Василиса, если бы мне нужно было выбрать одно место,
+   где хочется быть, я бы выбрал рядом с тобой.
+   Ты очень особенная для меня, Киса.
+   Пусть этот маленький сайт напоминает тебе об этом
+   каждый раз, когда ты его открываешь. ♡
+  </div>
+ </section>
+
+ <section>
+  <h2>Цветы для тебя</h2>
+  <p class="copy">
+   Пионы и кустовые розы — пусть они напоминают
+   о нежности, красоте и о том, что этот сайт
+   сделан только для тебя.
+  </p>
+  <div class="flower">🌸 🌷 🌹</div>
+ </section>
+
+ <section>
+  <h2>Наши моменты</h2>
+  <p class="copy">
+   Здесь появятся ваши фотографии, когда будет удобно
+   их добавить. Пока оставим для них место. ♡
+  </p>
+  <div class="gallery">
+   <div class="photo">♡ Здесь будет ваша фотография ♡</div>
+   <div class="photo">♡ И ещё один тёплый момент ♡</div>
+  </div>
+ </section>
+
+ <footer>С любовью, для моей Кисы ♡</footer>
+</main>
+
+<script>
+const correctDate = "20.02.2026";
+
+document.getElementById("form").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const answer=document.getElementById("date").value.trim();
+
+ if(answer===correctDate){
+  document.getElementById("gate").remove();
+  document.getElementById("site").hidden=false;
+  startPetals();
+ }else{
+  document.getElementById("error").textContent=
+   "Кажется, дата не подошла. Попробуй ещё раз, Киса ♡";
+ }
+});
+
+function startPetals(){
+ setInterval(()=>{
+  const p=document.createElement("span");
+  p.className="petal";
+  p.textContent=["🌸","🌷","♡","🌹"][Math.floor(Math.random()*4)];
+  p.style.left=Math.random()*100+"vw";
+  p.style.fontSize=(14+Math.random()*16)+"px";
+  const duration=7+Math.random()*7;
+  p.style.animationDuration=duration+"s";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),duration*1000);
+ },850);
+}
+
+document.getElementById("heart").addEventListener("click",()=>{
+ const secret=document.getElementById("secret");
+ secret.classList.toggle("open");
+ document.getElementById("heart").textContent=
+  secret.classList.contains("open")?"💖":"💗";
+ if(secret.classList.contains("open")){
+  secret.scrollIntoView({behavior:"smooth",block:"center"});
+ }
+});
+</script>
+
+</body>
+</html>
